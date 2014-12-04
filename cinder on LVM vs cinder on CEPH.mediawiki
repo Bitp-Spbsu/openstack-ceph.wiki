@@ -1,4 +1,4 @@
-==tests:==
+=tests:=
 ===LVM===
 <pre>
 [root@alice01 ~(keystone_admin)]# vgdisplay
@@ -22,4 +22,32 @@
   Alloc PE / Size       12800 / 50.00 GiB
   Free  PE / Size       96801 / 378.13 GiB
   VG UUID               474LCs-3zPs-AlZR-AsT7-F361-kzR4-QJcx1v
+</pre>
+
+<pre>
+[root@alice01 ~(keystone_admin)]# glance image-create --name=centossimple0 --disk-format=qcow2 --container-format=bare  --is-public=true < /net/alice22/se2/disks/simplecentos0.qcow2
++------------------+--------------------------------------+
+| Property         | Value                                |
++------------------+--------------------------------------+
+| checksum         | 119afb636424d687e4b4961dad6e4afa     |
+| container_format | bare                                 |
+| created_at       | 2014-12-04T13:54:36                  |
+| deleted          | False                                |
+| deleted_at       | None                                 |
+| disk_format      | qcow2                                |
+| id               | 54f3a36d-632f-42dd-8932-3ea66a1ce8c7 |
+| is_public        | True                                 |
+| min_disk         | 0                                    |
+| min_ram          | 0                                    |
+| name             | centossimple0                        |
+| owner            | 7458162a5a7744908730899767d23a7f     |
+| protected        | False                                |
+| size             | 975962624                            |
+| status           | active                               |
+| updated_at       | 2014-12-04T13:55:14                  |
+| virtual_size     | None                                 |
++------------------+--------------------------------------+
+[root@alice01 ~(keystone_admin)]# IMAGE_ID=`glance image-list | grep centossimple0| awk '{print $2}'`
+[root@alice01 ~(keystone_admin)]# for i in {1..4}; do echo $i;  nova volume-create --image-id $IMAGE_ID --display-name centosboot0$i 20;  done
+........................................
 </pre>

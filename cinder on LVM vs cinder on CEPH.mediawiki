@@ -1,5 +1,6 @@
 =tests:=
 ===LVM===
+'''Запись 4-х 20-гиговых волумов'''
 <pre>
 [root@alice01 ~(keystone_admin)]# vgdisplay
   --- Volume group ---
@@ -68,7 +69,8 @@ after about 10 minutes...
 
 Запись 4-х 20-гиговых волумов паралельная работает. 
 
-Запись 20 2-х гиговых:
+'''Запись 20 2-х гиговых'''
+
 Сначала увеличить лимит:
 <pre>
 [root@alice01 ~(keystone_admin)]# ADMIN_TENANT=`keystone tenant-list| grep admin| awk '{print $2}'`

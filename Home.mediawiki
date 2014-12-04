@@ -1,4 +1,4 @@
-h1. '''Welcome to the openstack-ceph wiki!'''
+h1. Welcome to the openstack-ceph wiki!
 
 Ура! Пробуем по рууски.
 Страничку про bonnie++ тесты тоже имеет смысл сюда перенести. 

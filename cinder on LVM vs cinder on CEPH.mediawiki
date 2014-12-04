@@ -68,5 +68,37 @@ after about 10 minutes...
 
 Запись 4-х 20-гиговых волумов паралельная работает. 
 
+Запись 20 2-х гиговых:
+Сначала увеличить лимит:
+<pre>
+[root@alice01 ~(keystone_admin)]# ADMIN_TENANT=`keystone tenant-list| grep admin| awk '{print $2}'`
+[root@alice01 ~(keystone_admin)]# cinder quota-show $ADMIN_TENANT
++-----------+-------+
+|  Property | Value |
++-----------+-------+
+| gigabytes |  1000 |
+| snapshots |   10  |
+|  volumes  |   10  |
++-----------+-------+
+[root@alice01 ~(keystone_admin)]# cinder quota-update  --volumes 30   $ADMIN_TENANT
+[root@alice01 ~(keystone_admin)]# cinder quota-show $ADMIN_TENANT
++-----------+-------+
+|  Property | Value |
++-----------+-------+
+| gigabytes |  1000 |
+| snapshots |   10  |
+|  volumes  |   30  |
++-----------+-------+
+[root@alice01 ~(keystone_admin)]#      
+</pre>
+Теперь можно заряжать до 30 волумов.
+Но сначала зачистить старые - для удобства:
+<pre>
+[root@alice01 ~(keystone_admin)]# for i in `cinder list | grep available| awk '{print $2}'`; do cinder delete $i; done
+</pre>
+10 волумов (4 по 20 ГБ , 6 по 2) зачищались оклок 15 минут.
+
+
+
 ===CEPH===
 Паралеьная запись волумов не работает.

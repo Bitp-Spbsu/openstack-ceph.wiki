@@ -1,0 +1,25 @@
+==tests:==
+===LVM===
+<pre>
+[root@alice01 ~(keystone_admin)]# vgdisplay
+  --- Volume group ---
+  VG Name               cinder-volumes
+  System ID
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               0
+  Max PV                0
+  Cur PV                1
+  Act PV                1
+  VG Size               428.13 GiB
+  PE Size               4.00 MiB
+  Total PE              109601
+  Alloc PE / Size       12800 / 50.00 GiB
+  Free  PE / Size       96801 / 378.13 GiB
+  VG UUID               474LCs-3zPs-AlZR-AsT7-F361-kzR4-QJcx1v
+</pre>

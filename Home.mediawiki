@@ -6,4 +6,5 @@
 
 == Странички==
 [[cinder on LVM vs cinder on CEPH]]
-[[cephxrootd:instruction for bonnie test on 3 configurations]]
+
+[[../../cephxrootd:instruction for bonnie test on 3 configurations]]

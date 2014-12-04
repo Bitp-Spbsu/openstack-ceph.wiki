@@ -4,5 +4,5 @@ Welcome to the openstack-ceph wiki!
 Страничку про bonnie++ тесты тоже имеет смысл сюда перенести. 
 Пока я буду тут выклывать различные тесты касающиеся имено CEPH-OPENSTACK
 
-h1. Странички
-{{child_pages}}
+== Странички
+[[cinder on LVM vs cinder on CEPH]]

@@ -1,4 +1,4 @@
-Welcome to the openstack-ceph wiki!
+'''Welcome to the openstack-ceph wiki!'''
 
 Ура! Пробуем по рууски.
 Страничку про bonnie++ тесты тоже имеет смысл сюда перенести. 

@@ -51,3 +51,22 @@
 [root@alice01 ~(keystone_admin)]# for i in {1..4}; do echo $i;  nova volume-create --image-id $IMAGE_ID --display-name centosboot0$i 20;  done
 ........................................
 </pre>
+
+after about 10 minutes...
+<pre>
+[root@alice01 ~(keystone_admin)]# cinder list
++--------------------------------------+-----------+--------------+------+-------------+----------+-------------+
+|                  ID                  |   Status  | Display Name | Size | Volume Type | Bootable | Attached to |
++--------------------------------------+-----------+--------------+------+-------------+----------+-------------+
+| 02a4db5b-a3d3-4ab1-9db4-2db1f82a88e5 | available | centosboot03 |  20  |     None    |   true   |             |
+| 072904a9-b29d-400f-8357-ec4d087b190f | available | centosboot04 |  20  |     None    |   true   |             |
+| 243c2708-c239-4bb3-9176-62884b25cd9f | available | centosboot02 |  20  |     None    |   true   |             |
+| 7c4e7361-ca8f-4640-931b-a87e1611a599 | available | centosboot01 |  20  |     None    |   true   |             |
++--------------------------------------+-----------+--------------+------+-------------+----------+-------------+
+[root@alice01 ~(keystone_admin)]#
+</pre>
+
+Запись 4-х 20-гиговых волумов паралельная работает. 
+
+===CEPH===
+Паралеьная запись волумов не работает.

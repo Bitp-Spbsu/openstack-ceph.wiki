@@ -1,0 +1,14 @@
+# '''С нод не подгружается volume с cinder on lvm, ошибка tgtd'''
+Ошибка на сервере /var/log/cinder/volume.log:
+<pre>
+Stdout: u'Command:\n\ttgtadm -C 0 --lld iscsi --op new --mode target --tid 1 -T iqn.2010-10.org.openstack:volume-4eb65593-b67a-4219-a7b9-91b8f14de55e\nexited with code: 107.\n'
+Stderr: u'tgtadm: failed to send request hdr to tgt daemon, Transport endpoint is not connected\ntgtadm: failed to send request hdr to tgt daemon, Transport endpoint is not connected\ntgtadm: failed to send
+ request hdr to tgt daemon, Transport endpoint is not connected\ntgtadm: failed to send request hdr to tgt daemon, Transport endpoint is not connected\n'
+</pre>
+
+Решение:
+<pre>
+]# echo "kernel.sem = 250 256000 32 4096" >> /etc/sysctl.conf
+]# sysctl -p /etc/sysctl.conf
+</pre>
+

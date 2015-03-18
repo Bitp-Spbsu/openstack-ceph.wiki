@@ -1,2 +1,6 @@
 On ALL
+<pre>
+cinder  upload-to-image --container-format bare --disk-format qcow2 7871fdc8-4f3c-4952-b7a2-d693c9f7fbe9 centos2eth
+
+</pre>
 On CEPH

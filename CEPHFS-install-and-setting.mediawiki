@@ -36,6 +36,8 @@ yum install ceph-fuse
 [horst-3][INFO  ] Running command: chkconfig ceph on
 Error in sys.exitfunc:
 </pre>
+
+Ключ  "--overwrite-conf " возможно не обязателен.
 == Create pools: ==
 <pre>
 ]#  ceph osd pool create cephfs_data 128

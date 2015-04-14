@@ -47,3 +47,15 @@ new fs with metadata pool 6 and data pool 5
 ]# ceph fs ls
 name: testfs, metadata pool: cephfs_metadata, data pools: [cephfs_data ]
 </pre>
+Mount CEPHFS
+<pre>
+]# mkdir /mnt/cephfs/
+]# ceph-fuse /mnt/cephfs/
+ceph-fuse[12692]: starting ceph client
+2015-04-14 16:48:01.711893 7f8cf859c760 -1 init, newargv = 0x39c6230 newargc=11
+ceph-fuse[12692]: starting fuse
+]# df -h /mnt/cephfs
+Filesystem      Size  Used Avail Use% Mounted on
+ceph-fuse      1022G  145G  877G  15% /mnt/cephfs
+</pre>
+

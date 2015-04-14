@@ -1,9 +1,9 @@
-- Package installation -
+= Package installation =
 <pre>
 yum install ceph-fuse 
 </pre>
-- CEPH setting -
-Show CEPH:
+= CEPH setting =
+== Show CEPH: ==
 <pre>
 ]# ceph status
     cluster 60abaaa9-5126-4519-b39f-5afc88ad7f0d
@@ -15,7 +15,7 @@ Show CEPH:
                  576 active+clean
   client io 1638 B/s wr, 0 op/s
 </pre>
-Create MDS
+== Create MDS ==
 <pre>
 ]# ceph-deploy --overwrite-conf  mds create horst-3:mds
 [ceph_deploy.conf][DEBUG ] found configuration file at: /root/.cephdeploy.conf
@@ -36,7 +36,7 @@ Create MDS
 [horst-3][INFO  ] Running command: chkconfig ceph on
 Error in sys.exitfunc:
 </pre>
-Create pools:
+== Create pools: ==
 <pre>
 ]#  ceph osd pool create cephfs_data 128
 pool 'cephfs_data' created
@@ -47,7 +47,7 @@ new fs with metadata pool 6 and data pool 5
 ]# ceph fs ls
 name: testfs, metadata pool: cephfs_metadata, data pools: [cephfs_data ]
 </pre>
-Mount CEPHFS
+== Mount CEPHFS ==
 <pre>
 ]# mkdir /mnt/cephfs/
 ]# ceph-fuse /mnt/cephfs/

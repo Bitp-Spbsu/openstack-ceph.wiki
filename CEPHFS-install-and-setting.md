@@ -1,7 +1,7 @@
 -Package installation-
 <pre>
 yum install ceph-fuse 
-<\pre>
+</pre>
 - CEPH setting-
 Show CEPH:
 <pre>
@@ -14,5 +14,5 @@ Show CEPH:
             94754 MB used, 876 GB / 1021 GB avail
                  576 active+clean
   client io 1638 B/s wr, 0 op/s
-<\pre>
+</pre>
 Create MDS

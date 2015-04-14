@@ -1,6 +1,16 @@
 On ALL
 <pre>
-cinder  upload-to-image --container-format bare --disk-format qcow2 7871fdc8-4f3c-4952-b7a2-d693c9f7fbe9 centos2eth
-
+CINDERNAME=centos2eth_pod02
+IMAGENAME=centos2eth_pod
+ID=`cinder list |awk -v name=$CINDERNAME '{if ($6 == name )  print $2 }'`
+cinder  upload-to-image --container-format bare --disk-format qcow2 $ID $IMAGENAME
+glance image-list
++--------------------------------------+----------------+-------------+------------------+------------+--------+
+| ID                                   | Name           | Disk Format | Container Format | Size       | Status |
++--------------------------------------+----------------+-------------+------------------+------------+--------+
+| 86e20023-36a5-45a3-9ef5-fc2f84b0d3cc | centos2eth     | qcow2       | bare             | 1844117504 | active |
+| bfcee53f-9e93-4338-b25f-794735cb61c9 | centos2eth0    | qcow2       | bare             | 1844117504 | active |
+| dce2a614-1bbd-4acf-a4d2-064b0405fce0 | centos2eth_pod | qcow2       | bare             |            | queued |
+| 6496d976-e61f-4bb2-b3f4-c0a522c9a07b | centossimple01 | qcow2       | bare             | 975962624  | active |
++--------------------------------------+----------------+-------------+------------------+------------+--------+
 </pre>
-On CEPH

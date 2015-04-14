@@ -1,4 +1,4 @@
--Package installation-
+- Package installation -
 <pre>
 yum install ceph-fuse 
 </pre>

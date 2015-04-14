@@ -2,7 +2,7 @@
 <pre>
 yum install ceph-fuse 
 </pre>
-- CEPH setting-
+- CEPH setting -
 Show CEPH:
 <pre>
 ]# ceph status

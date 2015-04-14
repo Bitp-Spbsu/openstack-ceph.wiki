@@ -8,6 +8,8 @@
 [[cinder on LVM vs cinder on CEPH]]
 
 [[instruction for bonnie++ test-on-3-configurations.]]
+
 [[Save volume to image]]
-[[проблемы openstack]]
+
+[[проблемы openstack]] \n
 [[CEPHFS install and setting]]

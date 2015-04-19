@@ -1,10 +1,10 @@
 On ALL
 <pre>
-CINDERNAME=centos2eth_pod02
-IMAGENAME=centos2eth_pod
-ID=`cinder list |awk -v name=$CINDERNAME '{if ($6 == name )  print $2 }'`
-cinder  upload-to-image --container-format bare --disk-format qcow2 $ID $IMAGENAME
-glance image-list
+]# CINDERNAME=centos2eth_pod02
+]# IMAGENAME=centos2eth_pod
+]# ID=`cinder list |awk -v name=$CINDERNAME '{if ($6 == name )  print $2 }'`
+]# cinder  upload-to-image --container-format bare --disk-format qcow2 $ID $IMAGENAME
+]# glance image-list
 +--------------------------------------+----------------+-------------+------------------+------------+--------+
 | ID                                   | Name           | Disk Format | Container Format | Size       | Status |
 +--------------------------------------+----------------+-------------+------------------+------------+--------+
@@ -13,7 +13,7 @@ glance image-list
 | dce2a614-1bbd-4acf-a4d2-064b0405fce0 | centos2eth_pod | qcow2       | bare             |            | queued |
 | 6496d976-e61f-4bb2-b3f4-c0a522c9a07b | centossimple01 | qcow2       | bare             | 975962624  | active |
 +--------------------------------------+----------------+-------------+------------------+------------+--------+
-IID=`nova image-list |awk -v name=$IMAGENAME '{if ($4 == name) print $2}'`
+]# IID=`nova image-list |awk -v name=$IMAGENAME '{if ($4 == name) print $2}'`
 ]# glance image-download --file ${IMAGENAME}.qcow2 --progress $IID
 [=============================>] 100%
 </pre>

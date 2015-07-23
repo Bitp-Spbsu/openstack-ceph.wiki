@@ -77,7 +77,7 @@ systemctl enable  autofs
 remark - I cannot install package from remote source from block "%packages "
 ===network===
 Script for network setting: 
-<per>
+<pre>
 #/bin/sh!
 devicename=""
 ipaddr=""
@@ -164,13 +164,16 @@ while read line; do
 
 done
 </pre>
+
 Command fo add network connections with tags:
+
 <pre>
 nmcli d disconnect enp5s0f1
 nmcli connection add type vlan con-name enp5s0f1.202 dev enp5s0f1 id 20
 nmcli c mod enp5s0f1.202  ipv4.method manual   +ipv4.addr 172.16.100.18/24
 nmcli connect enp5s0f1.201
 </pre>
+
 All connect and disconnect:
 <pre>
 systemctl restart NetworkManager

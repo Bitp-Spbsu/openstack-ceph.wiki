@@ -72,7 +72,7 @@ systemctl enable  autofs
 ~/net.sh
 
 %end
-<\pre>
+</pre>
 
 remark - I can not install package from remoute source from block \%packages 
 ===network===

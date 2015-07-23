@@ -182,10 +182,27 @@ systemctl restart NetworkManager
 ==CEPH install==
 documentation 1:
 [[http://ilkerdagli.info/?p=40]]
+#firewall:
 <pre>
 firewall-cmd --zone=public --add-port=6789/tcp --permanent
 firewall-cmd --zone=public --add-port=6800-7100/tcp --permanent
 firewall-cmd --reload
-<\pre>
+</pre>
+#add user ceph
+<pre>
+useradd -m ceph
+passwd ceph
+</pre>
+#add line to /etc/sudoers
+<pre>
+ceph            ALL=(ALL)       NOPASSWD: ALL
+</pre>
+#add al nodes to /etc/hosts
+#packages install
+<pre>
+yum -y install http://ceph.com/rpm-giant/el7/noarch/ceph-deploy-1.5.26-0.noarch.rpm   
+</pre>
+
+
 ==Openstack install==
 ==Xrootd install==

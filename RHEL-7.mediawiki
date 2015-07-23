@@ -163,8 +163,21 @@ while read line; do
 
 
 done
-</pre
+</pre>
+Command fo add network connections with tags:
+<pre>
+nmcli d disconnect enp5s0f1
+nmcli connection add type vlan con-name enp5s0f1.202 dev enp5s0f1 id 20
+nmcli c mod enp5s0f1.202  ipv4.method manual   +ipv4.addr 172.16.100.18/24
+nmcli connect enp5s0f1.201
+</pre>
+All connect and disconnect:
+<pre>
+systemctl restart NetworkManager
+</pre>
 
+
+systemctl restart NetworkManager
 ==CEPH install==
 ==Openstack install==
 ==Xrootd install==

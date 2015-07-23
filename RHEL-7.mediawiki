@@ -1,4 +1,6 @@
 ==System install==
+===kikstart===
+===network===
 ==CEPH install==
 ==Openstack install==
 ==Xrootd install==

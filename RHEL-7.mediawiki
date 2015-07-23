@@ -1,4 +1,4 @@
-[[System install]]
-[[CEPH install]]
-[[Openstack install]]
-[[Xrootd install]]
+==System install==
+==CEPH install==
+==Openstack install==
+==Xrootd install==

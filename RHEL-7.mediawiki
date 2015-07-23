@@ -180,7 +180,7 @@ systemctl restart NetworkManager
 </pre>
 
 
-systemctl restart NetworkManager
+
 ==CEPH install==
 ==Openstack install==
 ==Xrootd install==

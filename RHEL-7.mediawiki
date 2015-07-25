@@ -194,9 +194,9 @@ firewall-cmd --reload
 useradd -m ceph
 passwd ceph
 </pre>
-#*add line to /etc/sudoers
+#*add user ceph to sudo
 <pre>
-ceph            ALL=(ALL)       NOPASSWD: ALL
+echo -e "ceph\t\tALL=(ALL)\tNOPASSWD: ALL" >> /ect/sudoers.d/ceph
 </pre>
 #*add al nodes to /etc/hosts
 #*packages install

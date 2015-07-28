@@ -183,6 +183,7 @@ systemctl restart NetworkManager
 documentation 1:
 [[http://ilkerdagli.info/?p=40]]
 [[http://ceph.com/docs/master/start/quick-start-preflight/]]
+[[http://ceph.com/docs/master/start/]]
 #*firewall:
 <pre>
 firewall-cmd --zone=public --add-port=6789/tcp --permanent

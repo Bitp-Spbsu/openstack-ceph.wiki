@@ -184,23 +184,24 @@ documentation 1:
 [[http://ilkerdagli.info/?p=40]]
 [[http://ceph.com/docs/master/start/quick-start-preflight/]]
 [[http://ceph.com/docs/master/start/]]
-#*firewall:
+===by root===
+*firewall:
 <pre>
 firewall-cmd --zone=public --add-port=6789/tcp --permanent
 firewall-cmd --zone=public --add-port=6800-7100/tcp --permanent
 firewall-cmd --reload
 </pre>
-#*add user ceph
+*add user ceph
 <pre>
 useradd -m ceph
 passwd ceph
 </pre>
-#*add user ceph to sudo
+*add user ceph to sudo
 <pre>
 echo -e "ceph\t\tALL=(ALL)\tNOPASSWD: ALL" >> /ect/sudoers.d/ceph
 </pre>
-**add al nodes to /etc/hosts
-**packages install
+*add al nodes to /etc/hosts
+*packages install
 <pre>
 cat >  /etc/yum.repos.d/ceph.repo << EOF
 [ceph-noarch]
@@ -215,21 +216,21 @@ EOF
 yum update -y
 yum -y  reinstall ceph-deploy
 </pre>
-## By user "ceph"
-### ADD ssh key from ceph user to  ceph user on  all nodes 
-### Configeure config files:
+=== By user "ceph"===
+*ADD ssh key from ceph user to  ceph user on  all nodes 
+*Configeure config files:
 <pre>
 or i  in `cat  /net/192.168.200.254/scratch/scripts/systeminst/nodelist`; do echo -e  "Host $i
 \tHostname  $i
 \tUser ceph"; done > ~/.ssh/config
 chmod 600  /home/ceph/.ssh/config
 </pre>
-###create work dir:
+*create work dir:
 <pre>
 mkdir ~/se100
 cd ~/se100
 </pre>
-###run deploy:
+*run deploy:
 <pre>
 ceph-deploy purgedata `cat nodelist `
 </pre>

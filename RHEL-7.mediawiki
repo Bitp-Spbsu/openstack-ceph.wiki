@@ -202,6 +202,7 @@ passwd ceph
 </pre>
 *add user ceph to sudo
 <pre>
+echo -e "Defaults:ceph !requiretty" > /etc/sudoers.d/ceph
 echo -e "ceph\t\tALL=(ALL)\tNOPASSWD: ALL" >> /ect/sudoers.d/ceph
 </pre>
 *add al nodes to /etc/hosts

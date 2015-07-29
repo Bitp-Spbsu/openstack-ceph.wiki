@@ -181,9 +181,13 @@ systemctl restart NetworkManager
 
 ==CEPH install==
 documentation 1:
+
 [[http://ilkerdagli.info/?p=40]]
+
 [[http://ceph.com/docs/master/start/quick-start-preflight/]]
+
 [[http://ceph.com/docs/master/start/]]
+
 ===by root===
 *firewall:
 <pre>

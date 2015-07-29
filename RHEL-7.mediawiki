@@ -199,12 +199,39 @@ passwd ceph
 <pre>
 echo -e "ceph\t\tALL=(ALL)\tNOPASSWD: ALL" >> /ect/sudoers.d/ceph
 </pre>
-#*add al nodes to /etc/hosts
-#*packages install
+**add al nodes to /etc/hosts
+**packages install
 <pre>
-yum -y install http://ceph.com/rpm-giant/el7/noarch/ceph-deploy-1.5.26-0.noarch.rpm   
+cat >  /etc/yum.repos.d/ceph.repo << EOF
+[ceph-noarch]
+name=Ceph noarch packages
+baseurl=http://ceph.com/rpm-firefly/el7/noarch
+enabled=1
+gpgcheck=1
+type=rpm-md
+gpgkey=https://ceph.com/git/?p=ceph.git;a=blob_plain;f=keys/release.asc
+EOF
+
+yum update -y
+yum -y  reinstall ceph-deploy
 </pre>
-
-
+## By user "ceph"
+### ADD ssh key from ceph user to  ceph user on  all nodes 
+### Configeure config files:
+<pre>
+or i  in `cat  /net/192.168.200.254/scratch/scripts/systeminst/nodelist`; do echo -e  "Host $i
+\tHostname  $i
+\tUser ceph"; done > ~/.ssh/config
+chmod 600  /home/ceph/.ssh/config
+</pre>
+###create work dir:
+<pre>
+mkdir ~/se100
+cd ~/se100
+</pre>
+###run deploy:
+<pre>
+ceph-deploy purgedata `cat nodelist `
+</pre>
 ==Openstack install==
 ==Xrootd install==

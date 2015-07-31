@@ -238,6 +238,8 @@ ceph-deploy new --cluster-network 172.16.100.0/24 --public-network 192.168.200.0
 **Install
 <pre>
 ceph-deploy install  `cat mon.list` 
+ceph-deploy osd create `cat mon.list| awk '{print $1":/eos/" }'` 
+ceph-deploy osd activate  `cat mon.list| awk '{print $1":/eos/" }'`
 </pre>
 
 ==Openstack install==

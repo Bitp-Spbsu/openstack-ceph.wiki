@@ -264,6 +264,7 @@ ceph  health
 ceph   osd pool create test-pool 128
 rados put testfile0001 /home/ceph/testfile.txt --pool test-pool
 rados get --pool test-pool testfile0001 /home/ceph/testfile.txt.copy
+rados -p test-pool ls
 rados rm  testfile0001 --pool test-pool
 ceph osd pool delete  test-pool test-pool --yes-i-really-really-mean-it
 </pre>

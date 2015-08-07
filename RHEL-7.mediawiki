@@ -250,11 +250,10 @@ ceph-deploy mds  create `cat mon.list`
 <pre>
 ceph -c ceph.conf --id admin  --keyring  ~/se100/ceph.client.admin.keyring health
 </pre>
-Or
+or
 <pre>
 export CEPH_ARGS='--keyring  /home/ceph/se100/ceph.client.admin.keyring --id admin'
 ceph  health
-HEALTH_OK
 </pre>
 
 ==Openstack install==

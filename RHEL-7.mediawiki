@@ -242,5 +242,11 @@ ceph-deploy osd create `cat mon.list| awk '{print $1":/eos/" }'`
 ceph-deploy osd activate  `cat mon.list| awk '{print $1":/eos/" }'`
 </pre>
 
+*** MDS
+<pre>
+ceph-deploy mds  create `cat mon.list`   
+</pre>
+
+
 ==Openstack install==
 ==Xrootd install==

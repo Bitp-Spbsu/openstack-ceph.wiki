@@ -246,6 +246,10 @@ ceph-deploy osd activate  `cat mon.list| awk '{print $1":/eos/" }'`
 <pre>
 ceph-deploy mds  create `cat mon.list`   
 </pre>
+*** Check services 
+<pre>
+for node in `cat  se100/mon.list `; do echo $node;  ssh $node "sudo /etc/init.d/ceph stop; sudo systemctl restart ceph; sudo  systemctl enable ceph; "; done
+</pre>
 * Usage
 <pre>
 ceph -c ceph.conf --id admin  --keyring  ~/se100/ceph.client.admin.keyring health

@@ -246,7 +246,10 @@ ceph-deploy osd activate  `cat mon.list| awk '{print $1":/eos/" }'`
 <pre>
 ceph-deploy mds  create `cat mon.list`   
 </pre>
-
+* Usage
+<pre>
+ceph -c ceph.conf --id admin  --keyring  ~/se100/ceph.client.admin.keyring health
+</pre>
 
 ==Openstack install==
 ==Xrootd install==

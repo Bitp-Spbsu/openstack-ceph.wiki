@@ -262,6 +262,7 @@ ceph  health
 ** Rados test:
 <pre>
 ceph   osd pool create test-pool 128
+rados lspools
 rados put testfile0001 /home/ceph/testfile.txt --pool test-pool
 rados get --pool test-pool testfile0001 /home/ceph/testfile.txt.copy
 rados -p test-pool ls

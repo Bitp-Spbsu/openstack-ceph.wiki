@@ -237,12 +237,14 @@ ceph-deploy new --cluster-network 172.16.100.0/24 --public-network 192.168.200.0
 </pre>
 **Install
 <pre>
-ceph-deploy install  `cat mon.list` 
-ceph-deploy osd create `cat mon.list| awk '{print $1":/eos/" }'` 
-ceph-deploy osd activate  `cat mon.list| awk '{print $1":/eos/" }'`
+ceph-deploy install  `cat node.list` 
+ceph-deploy gatherkeys `cat osd.list `
+ceph-deploy osd create `cat osd.list| awk '{print $1":/eos/" }'` 
+ceph-deploy osd activate  `cat osd.list| awk '{print $1":/eos/" }'`
 </pre>
 alternative (?)
 <pre>
+ceph-deploy gatherkeys `cat osd.list `
 ceph-deploy osd prepare `cat osd.list`
 ceph-deploy osd activate `cat osd.list`
 </pre>

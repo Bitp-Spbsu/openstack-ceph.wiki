@@ -266,6 +266,16 @@ ceph-deploy mds  create `cat mon.list`
 <pre>
 for node in `cat  se100/mon.list `; do echo $node;  ssh $node "sudo /etc/init.d/ceph stop; sudo systemctl restart ceph; sudo  systemctl enable ceph; "; done
 </pre>
+*** add-remove MON by hand
+add
+<pre>
+ceph-deploy gatherkeys alice15
+ceph mon add alice15 192.168.200.25:6789
+</pre>
+remove
+<pre>
+ceph mon remove alice15
+</pre>
 * Usage
 <pre>
 ceph -c ceph.conf --id admin  --keyring  ~/se100/ceph.client.admin.keyring health

@@ -297,5 +297,5 @@ ceph osd pool delete  test-pool test-pool --yes-i-really-really-mean-it
 </pre>
 
 ==Openstack install==
-<https://vk.com/video1121494_171447332?list=03112b0464cb44b393>
+<http://docs.openstack.org/kilo/install-guide/install/yum/content/ch_basic_environment.html>
 ==Xrootd install==

@@ -254,6 +254,7 @@ ceph osd ls
 Remove
 <pre>
 ceph osd rm 3
+ceph auth del osd.1
 </pre>
 
 

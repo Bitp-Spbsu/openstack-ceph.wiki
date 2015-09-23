@@ -256,11 +256,13 @@ Remove
 ceph osd rm 3
 ceph auth del osd.1
 </pre>
-
-
 *** MDS
 <pre>
 ceph-deploy mds  create `cat mon.list`   
+</pre>
+***ADMIN
+<pre>
+ceph-deploy admin  alice01
 </pre>
 *** Check services 
 <pre>
@@ -271,6 +273,10 @@ add
 <pre>
 ceph-deploy gatherkeys alice15
 ceph mon add alice15 192.168.200.25:6789
+</pre>
+Or
+<pre>
+ceph-deploy --overwrite-conf  create-initial
 </pre>
 remove
 <pre>
@@ -295,6 +301,7 @@ rados -p test-pool ls
 rados rm  testfile0001 --pool test-pool
 ceph osd pool delete  test-pool test-pool --yes-i-really-really-mean-it
 </pre>
+**Pools for OpenStack
 
 ==Openstack install==
 [[http://docs.openstack.org/kilo/install-guide/install/yum/content/ch_basic_environment.html]]

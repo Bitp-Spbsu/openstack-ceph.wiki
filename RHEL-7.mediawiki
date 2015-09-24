@@ -326,7 +326,34 @@ ssh alice01 sudo chown cinder:cinder /etc/ceph/ceph.client.cinder-backup.keyring
 for i in `cat nodelist`; do ceph auth get-key client.cinder | ssh $i tee client.cinder.key; 
 </pre>
 Where alice01 - openstack controller
+** Troubleshooting
+[[http://ceph-users.ceph.narkive.com/uJeIgeyW/updating-the-pg-and-pgp-values]]
+***Problem:
+<pre>
+]$ ceph status
+    cluster 4cc414d4-d13f-426f-bca5-134bd27ddf89
+     health HEALTH_WARN
+            too few PGs per OSD (16 < min 30)
+     monmap e3: 3 mons at {alice05=192.168.200.15:6789/0,alice07=192.168.200.17:6789/0,alice15=192.168.200.25:6789/0}
+            election epoch 20, quorum 0,1,2 alice05,alice07,alice15
+     osdmap e40: 4 osds: 4 up, 4 in
+      pgmap v477: 64 pgs, 1 pools, 0 bytes data, 0 objects
+            20611 MB used, 370 GB / 390 GB avail
+                  64 active+clean
 
+</pre>
+<pre>
+too few PGs per OSD (16 < min 30)
+</pre>
+Solve:
+<pre>
+ceph osd pool set rbd pgp_num 128
+ceph osd pool set rbd pg_num 128
+</pre>
+Check:
+<pre>
+ceph pg dump
+</pre>
 ==Openstack install==
 [[http://docs.openstack.org/kilo/install-guide/install/yum/content/ch_basic_environment.html]]
 ==Xrootd install==

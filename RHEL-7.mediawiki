@@ -359,4 +359,17 @@ ceph pg dump
 </pre>
 ==Openstack install==
 [[http://docs.openstack.org/kilo/install-guide/install/yum/content/ch_basic_environment.html]]
+===Installation===
+For install components use
+<pre>
+rhel-7/openstack/install* 
+</pre>
+scripts. 
+But for neutron server installation use 
+<pre>
+rhel-7/openstack/neutron-example/
+</pre>
+===HTTPS setting===
+==Voms-keystone installation==
+[[https://keystone-voms.readthedocs.org/en/stable-juno/]]
 ==Xrootd install==

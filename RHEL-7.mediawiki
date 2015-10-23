@@ -373,5 +373,10 @@ rhel-7/openstack/neutron-example/
 ==Voms-keystone installation==
 [[https://keystone-voms.readthedocs.org/en/stable-juno/]]
 ==Xrootd install==
+===Pure xrootd===
+Repsitroies:
+<pre>
+yum -y install epel-release
+</pre>
 ===EOS install===
 [[https://docs.google.com/document/d/1-C8ePJtJMvlHjzgNXPgb3T3DbePWOg0cwEITdhd57yg/edit]]

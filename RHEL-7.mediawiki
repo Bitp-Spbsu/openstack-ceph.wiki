@@ -378,5 +378,22 @@ Repsitroies:
 <pre>
 yum -y install epel-release
 </pre>
+
+<pre>
+]# cat /etc/yum.repos.d/alice-xrootd.repo
+[alice-xrootd]
+name = alien xrootd
+baseurl = http://alice22.spbu.ru/distr/repo/aliroot/CentOS.7/
+enabled=1
+gpgcheck=0
+</pre>
 ===EOS install===
 [[https://docs.google.com/document/d/1-C8ePJtJMvlHjzgNXPgb3T3DbePWOg0cwEITdhd57yg/edit]]
+<pre>
+]# cat /etc/yum.repos.d/eos-berill.repo
+[eos-berill]
+name = eos berill
+baseurl = http://alice22.spbu.ru/distr/repo/eos/CentOS.7/x86_64
+enabled=1
+gpgcheck=0
+</pre>

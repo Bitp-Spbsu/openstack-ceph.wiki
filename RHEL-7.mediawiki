@@ -391,6 +391,7 @@ gpgcheck=0
 </pre>
 ===EOS install===
 [[https://docs.google.com/document/d/1-C8ePJtJMvlHjzgNXPgb3T3DbePWOg0cwEITdhd57yg/edit]]
+[[https://docs.google.com/document/d/1wBvqf4UvdtaNMctERtpve7Ln9DKUVm3bqFsXo5Ybb2I/edit]]
 <pre>
 ]# cat /etc/yum.repos.d/eos-berill.repo
 [eos-berill]

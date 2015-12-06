@@ -392,11 +392,38 @@ gpgcheck=0
 ===EOS install===
 [[https://docs.google.com/document/d/1-C8ePJtJMvlHjzgNXPgb3T3DbePWOg0cwEITdhd57yg/edit]]
 [[https://docs.google.com/document/d/1wBvqf4UvdtaNMctERtpve7Ln9DKUVm3bqFsXo5Ybb2I/edit]]
+====Repos====
+Need 2 eos repo - for xrootd and for eos-aquamarin
 <pre>
-]# cat /etc/yum.repos.d/eos-berill.repo
-[eos-berill]
-name = eos berill
-baseurl = http://alice22.spbu.ru/distr/repo/eos/CentOS.7/x86_64
-enabled=1
+]# cat /etc/yum.repos.d/eos-old.repo
+[eos-old]
+name=EOS 0.3 old Version
+baseurl=http://eos.cern.ch/rpms/eos-aquamarine/el-7-x86_64/
 gpgcheck=0
+enabled=1
+
+]# cat /etc/yum.repos.d/eos.repo
+[eos-aquamarine]
+name=EOS 0.3 Version
+baseurl=https://dss-ci-repo.web.cern.ch/dss-ci-repo/eos/aquamarine/tag/el-7/x86_64/
+gpgcheck=0
+enabled=1
 </pre>
+Epel with exclude xrootd:
+<pre>
+s]# cat /etc/yum.repos.d/epel.repo
+[epel]
+name=Extra Packages for Enterprise Linux 7 - $basearch
+#baseurl=http://download.fedoraproject.org/pub/epel/7/$basearch
+mirrorlist=https://mirrors.fedoraproject.org/metalink?repo=epel-7&arch=$basearch
+failovermethod=priority
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7
+exclude=xrootd*
+..............
+</pre>
+Repositories for GSI authorisation:
+<pre>
+wget http://repository.egi.eu/sw/production/cas/1/current/repo-files/lcg-trustanchors.repo -O /etc/yum.repos.d/lcg-trustanchors.repo
+</epel>

@@ -426,4 +426,13 @@ exclude=xrootd*
 Repositories for GSI authorisation:
 <pre>
 wget http://repository.egi.eu/sw/production/cas/1/current/repo-files/lcg-trustanchors.repo -O /etc/yum.repos.d/lcg-trustanchors.repo
-</epel>
+</pre>
+Repositories for alien authorisation:
+<pre>
+[root@alice19 ~]# cat  /etc/yum.repos.d/xal.repo
+[eal]
+name = alien packages
+baseurl = http://alice22.spbu.ru/distr/repo/eos/CentOS.7/x86_64
+enabled=1
+gpgcheck=0
+</pre>

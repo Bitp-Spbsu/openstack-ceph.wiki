@@ -371,7 +371,7 @@ rhel-7/openstack/neutron-example/
 </pre>
 ===HTTPS setting===
 ==Voms-keystone installation==
-[[https://keystone-voms.readthedocs.org/en/stable-juno/]]
+[[https://keystone-voms.readthedocs.org/en/stable-kilo/]]
 
 [[https://wiki.egi.eu/wiki/MAN10]]
 ==Xrootd install==
